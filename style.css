@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050510;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden; /* Prevent scrolling when moving */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* Subtle glow for the canvas itself */
+    box-shadow: inset 0 0 50px rgba(0, 255, 255, 0.1); 
+}
+
+#ui-layer {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+    font-size: 1.5rem;
+    z-index: 10;
+}
+
+#score-display {
+    color: #0ff;
+}
+
+#health-display {
+    color: #f0f;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+}
+
+#start-screen, #game-over-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 10, 20, 0.85);
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.2), inset 0 0 20px rgba(0, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    z-index: 20;
+    transition: opacity 0.3s ease;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+#start-screen h1 {
+    color: #0ff;
+    text-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+}
+
+#game-over-screen h1 {
+    color: #f05;
+    text-shadow: 0 0 20px #f05, 0 0 40px #f05;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: #050510;
+    background: #0ff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #0ff;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: #fff;
+    box-shadow: 0 0 25px #fff, 0 0 10px #0ff;
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
